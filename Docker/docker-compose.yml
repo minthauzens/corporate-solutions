@@ -1,8 +1,6 @@
-version: '3.8'
-
 services:
   app:
-    container_name: java-app
+    container_name: "${CONTAINER_NAME_PREFIX}-app"
     build: 
       context: ./java
       dockerfile: Dockerfile
@@ -20,7 +18,7 @@ services:
     command: sleep infinity
 
   db:
-    container_name: postgresdb
+    container_name: "${CONTAINER_NAME_PREFIX}-postgresdb"
     image: postgres:15
     restart: unless-stopped
     volumes:

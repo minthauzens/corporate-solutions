@@ -1,6 +1,8 @@
 # Makefile for managing the dev container and Spring Boot app
+include .env
+export
 
-APP_CONTAINER=java-app
+APP_CONTAINER=app
 
 .PHONY: run build test shell logs lint
 
