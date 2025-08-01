@@ -6,7 +6,6 @@ import java.util.Optional;
 import lv.home.project.task.model.Task;
 
 public interface TaskService {
-
     public List<Task> getAllTasks();
     public Optional<Task> getTask(Long id);
     public Task saveTask(Task newTask);

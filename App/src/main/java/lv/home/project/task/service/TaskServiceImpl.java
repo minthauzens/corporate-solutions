@@ -3,9 +3,12 @@ package lv.home.project.task.service;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.stereotype.Service;
+
 import lv.home.project.task.model.Task;
 import lv.home.project.task.repository.TaskRepository;
 
+@Service
 public class TaskServiceImpl implements TaskService {
     private final TaskRepository taskRepository;
 

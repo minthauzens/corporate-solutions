@@ -43,7 +43,7 @@ public class TaskController {
             linkTo(methodOn(TaskController.class).getAllTasks()).withSelfRel());
     }
 
-    @GetMapping("/tasks/${id}")
+    @GetMapping("/tasks/{id}")
     ResponseEntity<EntityModel<Task>> getTaskById(@PathVariable Long id) {
         Task task = this.taskService.getTask(id)
             .orElseThrow(() -> new TaskNotFoundException(id));

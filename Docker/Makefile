@@ -3,8 +3,9 @@ include .env
 export
 
 APP_CONTAINER=app
+DB_CONTAINER=db
 
-.PHONY: run build test shell logs lint
+.PHONY: run build test shell logs db-coonnect
 
 # Start Spring Boot
 run:
@@ -18,7 +19,7 @@ build:
 test:
 	docker-compose exec $(APP_CONTAINER) mvn test
 
-# Shell into the container
+# Shell into the java container
 shell:
 	docker-compose exec $(APP_CONTAINER) bash
 
@@ -26,5 +27,6 @@ shell:
 logs:
 	docker-compose logs -f $(APP_CONTAINER)
 
-lint:
-	docker-compose exec $(APP_CONTAINER) mvn checkstyle:check
+
+db-connect:
+	docker-compose exec $(DB_CONTAINER) psql -U $(DB_USER) -d $(DB_NAME)

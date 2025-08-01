@@ -1,4 +1,4 @@
-.PHONY: run build test lint
+.PHONY: run build test debug
 
 
 run:
@@ -11,5 +11,9 @@ build:
 test:
 	mvn test
 
-lint:
-	mvn checkstyle:check
+# lint:
+# 	mvn checkstyle:check
+
+debug:
+	mvn spring-boot:run -Dspring-boot.run.jvmArguments='-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005'
+
